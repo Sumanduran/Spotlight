@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stoplight</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        /* Traffic light body */
+        .traffic-light {
+            width: 80px;
+            padding: 15px;
+            background-color: #ddd;
+            border: 4px solid #333;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+
+        .light {
+            width: 50px;
+            height: 50px;
+            background-color: #eee;
+            border: 2px solid #333;
+            border-radius: 50%;
+            margin: 10px auto;
+        }
+
+        /* Pole */
+        .pole {
+            width: 12px;
+            height: 180px;
+            background-color: #333;
+            margin: 0 auto;
+        }
+
+        /* Button panel */
+        .controls {
+            width: 80px;
+            margin: 15px auto 0;
+            padding: 8px;
+            background-color: #ddd;
+            border: 2px solid #333;
+            border-radius: 6px;
+        }
+
+        .controls button {
+            width: 100%;
+            margin: 4px 0;
+            cursor: pointer;
+        }
+
+        /* Active colors */
+        .red {
+            background-color: red;
+        }
+
+        .yellow {
+            background-color: yellow;
+        }
+
+        .green {
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="traffic-light">
+        <div id="redLight" class="light"></div>
+        <div id="yellowLight" class="light"></div>
+        <div id="greenLight" class="light green"></div>
+    </div>
+
+    <div class="pole"></div>
+
+    <div class="controls">
+        <button onclick="setLight('red')">Red</button>
+        <button onclick="setLight('yellow')">Yellow</button>
+        <button onclick="setLight('green')">Green</button>
+    </div>
+</div>
+
+<script>
+    function setLight(color) {
+        document.getElementById("redLight").className = "light";
+        document.getElementById("yellowLight").className = "light";
+        document.getElementById("greenLight").className = "light";
+
+        if (color === "red") {
+            document.getElementById("redLight").classList.add("red");
+        } else if (color === "yellow") {
+            document.getElementById("yellowLight").classList.add("yellow");
+        } else if (color === "green") {
+            document.getElementById("greenLight").classList.add("green");
+        }
+    }
+</script>
+
+</body>
+</html>
